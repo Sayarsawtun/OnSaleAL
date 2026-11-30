@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>OSMS - Online Sale Management System</title>
+
+<style>
+
+/* =====================================================
+   1. GENERAL SETTINGS
+===================================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 20px;
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    background: linear-gradient(135deg, #667eea, #764ba2);
+
+    color: #333;
+}
+
+a {
+    text-decoration: none;
+}
+
+
+/* =====================================================
+   2. MAIN CONTAINER
+===================================================== */
+
+.wrap {
+
+    max-width: 1180px;
+
+    margin: auto;
+
+    background: #f8f9fc;
+
+    padding: 25px;
+
+    border-radius: 18px;
+
+    box-shadow: 0 10px 35px rgba(0,0,0,0.20);
+
+}
+
+
+/* =====================================================
+   3. HEADER
+===================================================== */
+
+.header {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 20px;
+
+    padding-bottom: 20px;
+
+    border-bottom: 2px solid #e5e5e5;
+
+}
+
+.header h1 {
+
+    margin: 0;
+
+    color: #5b4ab5;
+
+    font-size: 30px;
+
+}
+
+.header p {
+
+    margin: 8px 0 0;
+
+    color: #777;
+
+    line-height: 1.5;
+
+}
+
+.header-buttons {
+
+    display: flex;
+
+    gap: 10px;
+
+    flex-wrap: wrap;
+
+}
+
+
+/* =====================================================
+   4. BUTTONS
+===================================================== */
+
+.btn {
+
+    display: inline-block;
+
+    padding: 12px 18px;
+
+    border-radius: 8px;
+
+    font-size: 14px;
+
+    font-weight: bold;
+
+    transition: 0.3s;
+
+    text-align: center;
+
+}
+
+.btn:hover {
+
+    opacity: 0.85;
+
+    transform: translateY(-2px);
+
+}
+
+.btn-login {
+
+    background: #198754;
+
+    color: white;
+
+}
+
+.btn-dashboard {
+
+    background: #667eea;
+
+    color: white;
+
+}
+
+.btn-secondary {
+
+    background: #6c757d;
+
+    color: white;
+
+}
+
+
+/* =====================================================
+   5. NOTICE
+===================================================== */
+
+.notice {
+
+    background: #e8e6ff;
+
+    border-left: 5px solid #667eea;
+
+    padding: 16px;
+
+    margin: 22px 0;
+
+    border-radius: 8px;
+
+    line-height: 1.7;
+
+}
+
+.notice strong {
+
+    color: #5144a3;
+
+}
+
+
+/* =====================================================
+   6. SECTION TITLE
+===================================================== */
+
+.section-title {
+
+    color: #5b4ab5;
+
+    font-size: 21px;
+
+    margin: 30px 0 15px;
+
+    padding-bottom: 10px;
+
+    border-bottom: 2px solid #e5e5e5;
+
+}
+
+
+/* =====================================================
+   7. STATISTICS
+===================================================== */
+
+.stats {
+
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 15px;
+
+    margin: 22px 0;
+
+}
+
+.stat-card {
+
+    background: white;
+
+    padding: 20px;
+
+    border-radius: 12px;
+
+    text-align: center;
+
+    border-top: 4px solid #667eea;
+
+    box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+
+}
+
+.stat-card h3 {
+
+    font-size: 14px;
+
+    color: #777;
+
+    margin: 0;
+
+}
+
+.stat-number {
+
+    font-size: 29px;
+
+    font-weight: bold;
+
+    color: #5b4ab5;
+
+    margin-top: 12px;
+
+}
+
+
+/* =====================================================
+   8. MODULE GRID
+===================================================== */
+
+.grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 15px;
+
+}
+
+
+/* =====================================================
+   9. MODULE CARDS
+===================================================== */
+
+.module-card {
+
+    background: white;
+
+    padding: 18px;
+
+    border-radius: 12px;
+
+    border: 1px solid #e5e5e5;
+
+    box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+
+    transition: 0.3s;
+
+}
+
+.module-card:hover {
+
+    transform: translateY(-4px);
+
+    box-shadow: 0 7px 18px rgba(0,0,0,0.12);
+
+    border-color: #667eea;
+
+}
+
+.module-card h3 {
+
+    margin: 0 0 10px;
+
+    color: #5b4ab5;
+
+    font-size: 17px;
+
+}
+
+.module-card p {
+
+    color: #777;
+
+    font-size: 13px;
+
+    line-height: 1.6;
+
+    min-height: 40px;
+
+}
+
+.module-link {
+
+    display: inline-block;
+
+    background: #667eea;
+
+    color: white;
+
+    padding: 9px 14px;
+
+    border-radius: 6px;
+
+    font-size: 13px;
+
+    font-weight: bold;
+
+}
+
+.module-link:hover {
+
+    background: #5144a3;
+
+}
+
+
+/* =====================================================
+   10. LOGIN INFORMATION
+===================================================== */
+
+.login-info {
+
+    background: #fff3cd;
+
+    border-left: 5px solid #ffc107;
+
+    padding: 15px;
+
+    margin-top: 25px;
+
+    border-radius: 8px;
+
+    line-height: 1.7;
+
+}
+
+
+/* =====================================================
+   11. FOOTER
+===================================================== */
+
+.footer {
+
+    margin-top: 35px;
+
+    padding-top: 20px;
+
+    border-top: 1px solid #ddd;
+
+    text-align: center;
+
+    color: #777;
+
+    font-size: 13px;
+
+    line-height: 1.8;
+
+}
+
+
+/* =====================================================
+   12. RESPONSIVE DESIGN
+===================================================== */
+
+@media (max-width: 850px) {
+
+    .stats {
+
+        grid-template-columns: repeat(2, 1fr);
+
+    }
+
+    .grid {
+
+        grid-template-columns: repeat(2, 1fr);
+
+    }
+
+}
+
+@media (max-width: 550px) {
+
+    body {
+
+        padding: 8px;
+
+    }
+
+    .wrap {
+
+        padding: 15px;
+
+    }
+
+    .header {
+
+        flex-direction: column;
+
+        align-items: flex-start;
+
+    }
+
+    .header h1 {
+
+        font-size: 24px;
+
+    }
+
+    .stats {
+
+        grid-template-columns: 1fr 1fr;
+
+    }
+
+    .grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .header-buttons {
+
+        width: 100%;
+
+    }
+
+    .header-buttons .btn {
+
+        flex: 1;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="wrap">
+
+
+    <!-- =================================================
+         HEADER
+    ================================================== -->
+
+    <header class="header">
+
+        <div>
+
+            <h1>📊 OSMS Launcher</h1>
+
+            <p>
+                Online Sale Management System
+                <br>
+                PHP + MySQL Application
+            </p>
+
+        </div>
+
+
+        <div class="header-buttons">
+
+            <a href="login.php" class="btn btn-login">
+
+                🔐 Login
+
+            </a>
+
+
+            <a href="osms.php" class="btn btn-dashboard">
+
+                📊 Dashboard
+
+            </a>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- =================================================
+         SYSTEM INFORMATION
+    ================================================== -->
+
+    <div class="notice">
+
+        <strong>Welcome to OSMS!</strong>
+
+        <br>
+
+        This application manages Products, Customers, Suppliers,
+        Sales Orders, Purchase Orders, Payments and Inventory.
+
+        <br><br>
+
+        <strong>Frontend:</strong> HTML + CSS + JavaScript
+
+        <br>
+
+        <strong>Backend:</strong> PHP 8.2 + PDO
+
+        <br>
+
+        <strong>Database:</strong> MySQL - osms_db
+
+        <br>
+
+        <strong>Web Server:</strong> Apache - XAMPP
+
+    </div>
+
+
+
+    <!-- =================================================
+         DASHBOARD STATISTICS
+    ================================================== -->
+
+    <h2 class="section-title">
+
+        📈 System Overview
+
+    </h2>
+
+
+    <div class="stats">
+
+
+        <div class="stat-card">
+
+            <h3>MySQL Tables</h3>
+
+            <div class="stat-number">14</div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <h3>Master Data Modules</h3>
+
+            <div class="stat-number">7</div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <h3>Transaction Modules</h3>
+
+            <div class="stat-number">5</div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <h3>Reports</h3>
+
+            <div class="stat-number">8</div>
+
+        </div>
+
+
+    </div>
+
+
+
+    <!-- =================================================
+         MASTER DATA
+    ================================================== -->
+
+    <h2 class="section-title">
+
+        📁 Master Data Management
+
+    </h2>
+
+
+    <div class="grid">
+
+
+        <div class="module-card">
+
+            <h3>📂 Category</h3>
+
+            <p>
+                Manage product categories and category information.
+            </p>
+
+            <a href="modules/Category.php" class="module-link">
+                Open Category →
+            </a>
+
+        </div>
+
+
+
+        <div class="module-card">
+
+            <h3>🏷️ Brand</h3>
+
+            <p>
+                Manage product brands and brand information.
+            </p>
+
+            <a href="modules/Brand.php" class="module-link">
+                Open Brand →
+            </a>
+
+        </div>
+
+
+
+        <div class="module-card">
+
+            <h3>📦 Product</h3>
+
+            <p>
+                Manage products, prices and product details.
+            </p>
+
+            <a href="modules/Product.php" class="module-link">
+                Open Product →
+            </a>
+
+        </div>
+
+
+
+        <div class="module-card">
+
+            <h3>👥 Customer</h3>
+
+            <p>
+                Manage customer profiles and contact information.
+            </p>
+
+            <a href="modules/Customer.php" class="module-link">
+                Open Customer →
+            </a>
+
+        </div>
+
+
+
+        <div class="module-card">
+
+            <h3>🚚 Supplier</h3>
+
+            <p>
+                Manage supplier profiles and supplier information.
+            </p>
+
+            <a href="modules/Supplier.php" class="module-link">
+                Open Supplier →
+            </a>
+
+        </div>
+
+
+
+        <div class="module-card">
+
+            <h3>👤 Users</h3>
+
+            <p>
+                Manage system users, passwords, roles and status.
+            </p>
+
+            <a href="modules/Users.php" class="module-link">
+                Open Users →
+            </a>
+
+        </div>
+
+
+
+        <div class="module-card">
+
+            <h3>⚙️ Setting</h3>
+
+            <p>
+                Manage system configuration and application settings.
+            </p>
+
+            <a href="modules/Setting.php" class="module-link">
+                Open Setting →
+            </a>
+
+        </div>
+
+
+    </div>
+
+
+
+    <!-- =================================================
+         TRANSACTIONS AND INVENTORY
+    ================================================== -->
+
+    <h2 class="section-title">
+
+        💳 Transactions & Inventory Management
+
+    </h2>
+
+
+    <div class="grid">
+
+
+        <div class="module-card">
+
+            <h3>🛒 Sales Order</h3>
+
+            <p>
+                Manage customer sales orders and sales transactions.
+            </p>
+
+            <a href="modules/SaleOrder.php" class="module-link">
+                Open Sales Order →
+            </a>
+
+        </div>
+
+
+
+        <div class="module-card">
+
+            <h3>📥 Purchase Order</h3>
+
+            <p>
+                Manage supplier purchase orders and purchases.
+            </p>
+
+            <a href="modules/PurchaseOrder.php" class="module-link">
+                Open Purchase Order →
+            </a>
+
+        </div>
+
+
+
+        <div class="module-card">
+
+            <h3>💰 Payment</h3>
+
+            <p>
+                Manage sales payments and payment records.
+            </p>
+
+            <a href="modules/Payment.php" class="module-link">
+                Open Payment →
+            </a>
+
+        </div>
+
+
+
+        <div class="module-card">
+
+            <h3>⭐ Product Review</h3>
+
+            <p>
+                Manage customer reviews and product ratings.
+            </p>
+
+            <a href="modules/ProductReview.php" class="module-link">
+                Open Product Review →
+            </a>
+
+        </div>
+
+
+
+        <div class="module-card">
+
+            <h3>📊 Inventory Log</h3>
+
+            <p>
+                Monitor inventory movements and stock transactions.
+            </p>
+
+            <a href="modules/InventoryLog.php" class="module-link">
+                Open Inventory Log →
+            </a>
+
+        </div>
+
+
+    </div>
+
+
+
+    <!-- =================================================
+         REPORTS
+    ================================================== -->
+
+    <h2 class="section-title">
+
+        📑 Reports Management
+
+    </h2>
+
+
+    <div class="grid">
+
+
+        <div class="module-card">
+
+            <h3>🚚 Supplier Report</h3>
+
+            <p>
+                View supplier information and supplier records.
+            </p>
+
+            <a href="reports/SupplierReport.php" class="module-link">
+                Open Supplier Report →
+            </a>
+
+        </div>
+
+
+
+        <div class="module-card">
+
+            <h3>👥 Customer Report</h3>
+
+            <p>
+                View customer information and customer records.
+            </p>
+
+            <a href="reports/CustomerReport.php" class="module-link">
+                Open Customer Report →
+            </a>
+
+        </div>
+
+
+
+        <div class="module-card">
+
+            <h3>📦 Product Report</h3>
+
+            <p>
+                View product lists, prices and product information.
+            </p>
+
+            <a href="reports/ProductReport.php" class="module-link">
+                Open Product Report →
+            </a>
+
+        </div>
+
+
+
+        <div class="module-card">
+
+            <h3>📊 Inventory Report</h3>
+
+            <p>
+                View stock balances and inventory information.
+            </p>
+
+            <a href="reports/InventoryReport.php" class="module-link">
+                Open Inventory Report →
+            </a>
+
+        </div>
+
+
+
+        <div class="module-card">
+
+            <h3>💵 Sales Report</h3>
+
+            <p>
+                View sales transactions and sales summaries.
+            </p>
+
+            <a href="reports/SalesReport.php" class="module-link">
+                Open Sales Report →
+            </a>
+
+        </div>
+
+
+
+        <div class="module-card">
+
+            <h3>🧾 Purchase Report</h3>
+
+            <p>
+                View purchase transactions and purchase summaries.
+            </p>
+
+            <a href="reports/PurchaseReport.php" class="module-link">
+                Open Purchase Report →
+            </a>
+
+        </div>
+
+
+
+        <div class="module-card">
+
+            <h3>💰 Payment Report</h3>
+
+            <p>
+                View payment transactions and payment summaries.
+            </p>
+
+            <a href="reports/PaymentReport.php" class="module-link">
+                Open Payment Report →
+            </a>
+
+        </div>
+
+
+
+        <div class="module-card">
+
+            <h3>⭐ Review Report</h3>
+
+            <p>
+                View customer reviews and product ratings.
+            </p>
+
+            <a href="reports/ReviewReport.php" class="module-link">
+                Open Review Report →
+            </a>
+
+        </div>
+
+
+    </div>
+
+
+
+    <!-- =================================================
+         LOGIN INFORMATION
+    ================================================== -->
+
+    <div class="login-info">
+
+        <strong>🔐 System Login Information</strong>
+
+        <br><br>
+
+        Please log in with your authorized OSMS username and password
+        before accessing protected modules.
+
+        <br><br>
+
+        <a href="login.php" class="btn btn-login">
+
+            Login to OSMS →
+
+        </a>
+
+    </div>
+
+
+
+    <!-- =================================================
+         FOOTER
+    ================================================== -->
+
+    <footer class="footer">
+
+        <strong>
+            OSMS v2.0 - Online Sale Management System
+        </strong>
+
+        <br>
+
+        Frontend: HTML + CSS + JavaScript
+
+        <br>
+
+        Backend: PHP 8.2 + PDO MySQL
+
+        <br>
+
+        Database: osms_db
+
+        <br>
+
+        Server: Apache - XAMPP
+
+        <br><br>
+
+        © 2026 OSMS. All Rights Reserved.
+
+    </footer>
+
+
+</div>
+
+
+</body>
+
+</html>
